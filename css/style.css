@@ -1,0 +1,236 @@
+/* Tema claro (cinza claro elegante) */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(
+    135deg,
+    #d9d9d9 0%,
+    #f2f2f2 100%
+  ); /* cinza claro */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* força ocupar toda a largura */
+  min-height: 100vh;
+}
+
+.container {
+  background: #e6e6e6; /* cinza claro no container */
+  margin: 0; /* remove margens */
+  padding: 20px;
+  border-radius: 0; /* remove bordas arredondadas */
+  box-shadow: none; /* remove sombra para parecer app */
+  width: 100%; /* ocupa toda a largura */
+  height: 100vh; /* ocupa toda a altura */
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #6c63ff;
+  font-size: 1.8rem;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f7f7f7;
+}
+
+button {
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #574fd6;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f0f0f0;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+li:hover {
+  transform: scale(1.02);
+}
+
+li span {
+  flex: 1;
+  margin-left: 10px;
+  font-size: 15px;
+  color: #333;
+}
+
+li span .remaining {
+  font-size: 13px;
+  font-style: italic;
+  color: #6c63ff;
+  margin-left: 8px;
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+  flex-wrap: wrap;
+}
+
+.footer > div {
+  display: flex;
+  gap: 10px;
+}
+
+.progress-container {
+  margin-top: 15px;
+  background: #ddd;
+  border-radius: 8px;
+  height: 20px;
+  width: 100%;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6c63ff, #9face6);
+  transition: width 0.3s ease-in-out;
+}
+
+/* Tema escuro (preto fosco) */
+body.dark {
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+}
+
+body.dark .container {
+  background: #1f1f1f;
+  color: #eee;
+}
+
+body.dark h1 {
+  color: #a8edea;
+}
+
+body.dark input {
+  background: #2a2a2a;
+  color: #eee;
+  border: 2px solid #444;
+}
+
+body.dark button {
+  background: #a8edea;
+  color: #0d0d0d;
+}
+
+body.dark button:hover {
+  background: #6c63ff;
+  color: #fff;
+}
+
+body.dark li {
+  background: #2a2a2a;
+  color: #eee;
+}
+
+body.dark li span {
+  color: #ddd;
+}
+
+body.dark li span .remaining {
+  color: #a8edea;
+}
+
+body.dark li.done span {
+  color: #888;
+}
+
+body.dark .footer {
+  color: #ccc;
+}
+
+body.dark .progress-container {
+  background: #333;
+}
+
+body.dark #progressBar {
+  background: linear-gradient(90deg, #a8edea, #6c63ff);
+}
+
+/* Botão de tema minimalista */
+#toggleTheme {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .input-area {
+    flex-direction: column;
+  }
+
+  input,
+  button {
+    width: 100%;
+    font-size: 18px;
+    padding: 14px;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  li span {
+    margin: 10px 0;
+    font-size: 18px;
+  }
+}
