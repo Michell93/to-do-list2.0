@@ -1,0 +1,230 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.container {
+  background: #fff;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  width: 95%;
+  max-width: 800px; /* mais largura */
+  min-height: auto; /* remove altura fixa */
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #6c63ff;
+  font-size: 1.6rem;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap; /* mantém lado a lado */
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #574fd6;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  max-height: 50vh; /* limita altura da lista */
+  overflow-y: auto; /* rolagem se passar do limite */
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9f9f9;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+li:hover {
+  transform: scale(1.02);
+}
+
+li span {
+  flex: 1;
+  margin-left: 10px;
+  font-size: 15px;
+  color: #333;
+}
+
+li span .remaining {
+  font-size: 13px;
+  font-style: italic;
+  color: #6c63ff;
+  margin-left: 8px;
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+  flex-wrap: wrap; /* reorganiza em telas menores */
+}
+
+.footer > div {
+  display: flex;
+  gap: 10px;
+}
+
+.progress-container {
+  margin-top: 15px;
+  background: #eee;
+  border-radius: 8px;
+  height: 20px;
+  width: 100%;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6c63ff, #9face6);
+  transition: width 0.3s ease-in-out;
+}
+
+/* Tema escuro */
+body.dark {
+  background: linear-gradient(135deg, #1f1f1f 0%, #3a3a3a 100%);
+}
+
+body.dark .container {
+  background: #2b2b2b;
+  color: #eee;
+  box-shadow: none;
+}
+
+body.dark h1 {
+  color: #9face6;
+}
+
+body.dark input {
+  background: #3a3a3a;
+  color: #eee;
+  border: 2px solid #555;
+}
+
+body.dark button {
+  background: #9face6;
+  color: #1f1f1f;
+}
+
+body.dark button:hover {
+  background: #6c63ff;
+  color: #fff;
+}
+
+body.dark li {
+  background: #3a3a3a;
+  color: #eee;
+}
+
+body.dark li span {
+  color: #ddd;
+}
+
+body.dark li span .remaining {
+  color: #9face6;
+}
+
+body.dark li.done span {
+  color: #888;
+}
+
+body.dark .footer {
+  color: #ccc;
+}
+
+body.dark .progress-container {
+  background: #444;
+}
+
+body.dark #progressBar {
+  background: linear-gradient(90deg, #9face6, #6c63ff);
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .container {
+    margin-top: 0;
+    border-radius: 0;
+    width: 100%;
+    min-height: 100vh;
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .input-area {
+    flex-direction: column;
+  }
+
+  input,
+  button {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  ul {
+    max-height: 60vh;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  li span {
+    margin: 8px 0;
+  }
+}
